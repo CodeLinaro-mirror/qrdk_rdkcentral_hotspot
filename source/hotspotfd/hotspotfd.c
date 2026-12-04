@@ -1387,7 +1387,12 @@ STATIC void *hotspotfd_sysevent_handler(void *data)
                              if (sysevent_set(sysevent_fd_gs, sysevent_token_gs, "old_wan_ipv4addr", old_wan_ipv4, 0)){
                                  CcspTraceError(("sysevent_set failed to set old_wan_ipv4addr\n"));
                              }
-                             recreate_tunnel();
+                             if (wanFailover) {
+                                 CcspTraceInfo(("On Remote WAN failover, skipping tunnel recreate for current_wan_ipaddr change\n"));
+                             }
+                             else {
+                                 recreate_tunnel();
+                             }
                          }
                      }
                  }
@@ -1417,7 +1422,12 @@ STATIC void *hotspotfd_sysevent_handler(void *data)
                              if (sysevent_set(sysevent_fd_gs, sysevent_token_gs, "old_wan_ipv6addr", old_wan_ipv6, 0)){
                                 CcspTraceError(("sysevent_set failed to set old_wan_ipv6addr\n"));
                              }
-                             recreate_tunnel();
+                             if (wanFailover) {
+                                 CcspTraceInfo(("On Remote WAN failover, skipping tunnel recreate for wan6_ipaddr change\n"));
+                             }
+                             else {
+                                 recreate_tunnel();
+                             }
                         }
                      }
                  }
