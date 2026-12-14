@@ -982,6 +982,12 @@ int prepareFirstRollback(){
 //TODO: Find the delta and then store if needed
 }
 
+// Valid hotspot WAN VLAN IDs fall within the reserved range [102, 4094].
+bool isValidVlanId(int vlanId)
+{
+    return (vlanId >= 102 && vlanId <= 4094);
+}
+
 bool prevalidateHotspotBlob(tunneldoc_t *pGreTunnelData)
 {
     int index = 0;
@@ -1003,7 +1009,7 @@ bool prevalidateHotspotBlob(tunneldoc_t *pGreTunnelData)
     for(index = 0; index < pGreTunnelData->entries->table_param->entries_count; index++)
     {
         vlanid = pGreTunnelData->entries->table_param->entries[index].wan_vlan;
-        if(!((vlanid >= 102) && (vlanid <= 4094)))
+        if(!isValidVlanId(vlanid))
         {
             CcspTraceError(("HOTSPOT_LIB : Vlan ID is out of range for index %d\n", index));
             execRetVal->ErrorCode = VALIDATION_FALIED;

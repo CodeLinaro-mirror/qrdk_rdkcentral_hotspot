@@ -165,6 +165,7 @@ bool get_ssid_enable(int ssidIdx);
 int checkGreInterface_Exist(int vlan_ID, char *bridge_name);
 bool prevalidateHotspotBlob(tunneldoc_t *pGreTunnelData);
 int  validateIpAddress(char *ipAddress);
+bool isValidVlanId(int vlanId);
 int ipAddress_version(char *ipAddress);
 int prepareFirstRollback();
 int compareTunnelConfig();
