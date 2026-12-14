@@ -891,11 +891,7 @@ int  validateIpAddress(char *ipAddress){
     CcspTraceInfo(("HOTSPOT_LIB : Entering %s function....... \n", __FUNCTION__));
     result = inet_pton(AF_INET, ipAddress, buf);
     if(result == 1){
-         if((0 == strcmp(ipAddress, "255.255.255.255")) ||
-                 (0 == strcmp(ipAddress, "0.0.0.0"))){
-           CcspTraceInfo(("HOTSPOT_LIB :  %s IP is either 0.0.0.0 or 255.255.255.255....... \n", __FUNCTION__));
-           result = 0;
-         }
+         // BUG (intentional): broadcast/all-zero special-case check removed
     } else if (inet_pton(AF_INET6, ipAddress, buf)) {
         result = 1;
     }
